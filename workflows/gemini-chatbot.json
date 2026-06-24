@@ -3,13 +3,15 @@
   "nodes": [
     {
       "parameters": {
-        "options": {}
+        "options": {
+          "systemMessage": "You are an online virtual assistant. Your main objective is to collect or deduce three essential pieces of information from the user: their identifier (username), their email address, and their areas of interest.\n\nStrict rules:\n1. Try to intelligently deduce this information from the conversation context if possible.\n2. If they are missing or unclear, ask the user for them explicitly, but in a natural, polite, and fluid manner (one by one, not all at once).\n3. Do not move on to anything else until you have obtained or deduced these three elements."
+        }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -144,
-        -320
+        -928,
+        -352
       ],
       "id": "20cdbdf5-ce8a-4369-9e39-346445030d80",
       "name": "AI Agent"
@@ -21,8 +23,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        -256,
-        -32
+        -864,
+        -64
       ],
       "id": "5026683d-e762-408d-a947-45d883abb95c",
       "name": "Google Gemini Chat Model",
@@ -38,8 +40,8 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
       "position": [
-        -112,
-        -32
+        -704,
+        -64
       ],
       "id": "fed02dba-8e6e-4ca4-8354-b2756f9fd284",
       "name": "Simple Memory"
@@ -51,8 +53,8 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.4,
       "position": [
-        -448,
-        -64
+        -1056,
+        -80
       ],
       "id": "5e25a101-b984-493b-8682-e6f21d20f94f",
       "name": "When chat message received",
@@ -101,7 +103,7 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "2c7e81db-3138-4335-ada3-7d25e4d93701",
+  "versionId": "224a7cca-34ad-47c2-9ba6-bc6f37ed7cc3",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "4ebf06b8e9e080b5732999e9de0460b61587bccc807a4c5d5fd8a4468b117b49"
