@@ -133,6 +133,45 @@
       "name": "Send a message",
       "webhookId": "4974e13b-3803-44da-a578-1e92d219e4fe",
       "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://techcrunch.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -1728,
+        608
+      ],
+      "id": "9ad44cc8-5751-4895-9fce-18068e8ab9a3",
+      "name": "RSS-  TechCrunch"
+    },
+    {
+      "parameters": {
+        "url": "https://www.wired.com/feed/rss",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -1456,
+        608
+      ],
+      "id": "a84dfffc-0f0a-4915-9de4-7108a208cb19",
+      "name": "RSS- Wired"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -1200,
+        896
+      ],
+      "id": "c08de07e-7f0c-4cbd-958d-79a501842586",
+      "name": "Merge"
     }
   ],
   "pinData": {},
@@ -185,7 +224,12 @@
       "main": [
         [
           {
-            "node": "AI Agent1",
+            "node": "RSS-  TechCrunch",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS- Wired",
             "type": "main",
             "index": 0
           }
@@ -212,6 +256,39 @@
       "main": [
         []
       ]
+    },
+    "RSS-  TechCrunch": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS- Wired": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -220,7 +297,7 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "b9c09181-db1b-43a7-b799-8a9d5d736eb1",
+  "versionId": "1366b21f-b112-4bcf-b8d3-ff4a10c1dee5",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "4ebf06b8e9e080b5732999e9de0460b61587bccc807a4c5d5fd8a4468b117b49"
