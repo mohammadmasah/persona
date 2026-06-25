@@ -10,8 +10,8 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -928,
-        -352
+        -1488,
+        -496
       ],
       "id": "20cdbdf5-ce8a-4369-9e39-346445030d80",
       "name": "AI Agent"
@@ -23,8 +23,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        -864,
-        -64
+        -1408,
+        -224
       ],
       "id": "5026683d-e762-408d-a947-45d883abb95c",
       "name": "Google Gemini Chat Model",
@@ -40,8 +40,8 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
       "position": [
-        -704,
-        -64
+        -1232,
+        -224
       ],
       "id": "fed02dba-8e6e-4ca4-8354-b2756f9fd284",
       "name": "Simple Memory"
@@ -53,12 +53,86 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.4,
       "position": [
-        -1056,
-        -80
+        -1632,
+        -240
       ],
       "id": "5e25a101-b984-493b-8682-e6f21d20f94f",
       "name": "When chat message received",
       "webhookId": "e35a3bf4-00ae-4935-aaf1-6b7446c03603"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1712,
+        400
+      ],
+      "id": "6180bb7d-40b5-477d-a2c2-a90115f869e0",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Generate today's tech and web development newsletter for Mohammad.",
+        "options": {
+          "systemMessage": "Based on the user's profile and interests (Web Development, n8n, Epitech), generate a personalized, tech-focused newsletter layout. Keep it clean and modern."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1472,
+        -16
+      ],
+      "id": "d0ec589b-c918-4dd3-968d-ce664cba2553",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-pro",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -1440,
+        416
+      ],
+      "id": "857fe2e2-0029-4c16-93ba-6a6301176fb9",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "r8G1Pc8tusvJPoAi",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "mohammadharoon.masah@gamil.com",
+        "subject": "Your Personalized Tech Newsletter",
+        "message": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -1200,
+        400
+      ],
+      "id": "91836483-84af-4a9b-996e-7a3c1e53a7de",
+      "name": "Send a message",
+      "webhookId": "4974e13b-3803-44da-a578-1e92d219e4fe",
+      "onError": "continueRegularOutput"
     }
   ],
   "pinData": {},
@@ -95,6 +169,49 @@
           }
         ]
       ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
     }
   },
   "active": false,
@@ -103,7 +220,7 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "224a7cca-34ad-47c2-9ba6-bc6f37ed7cc3",
+  "versionId": "b9c09181-db1b-43a7-b799-8a9d5d736eb1",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "4ebf06b8e9e080b5732999e9de0460b61587bccc807a4c5d5fd8a4468b117b49"
