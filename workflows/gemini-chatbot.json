@@ -3,28 +3,13 @@
   "nodes": [
     {
       "parameters": {
-        "options": {
-          "systemMessage": "You are an online virtual assistant. Your main objective is to collect or deduce three essential pieces of information from the user: their identifier (username), their email address, and their areas of interest.\n\nStrict rules:\n1. Try to intelligently deduce this information from the conversation context if possible.\n2. If they are missing or unclear, ask the user for them explicitly, but in a natural, polite, and fluid manner (one by one, not all at once).\n3. Do not move on to anything else until you have obtained or deduced these three elements."
-        }
-      },
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        -1488,
-        -496
-      ],
-      "id": "20cdbdf5-ce8a-4369-9e39-346445030d80",
-      "name": "AI Agent"
-    },
-    {
-      "parameters": {
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        -1408,
-        -224
+        -2608,
+        -256
       ],
       "id": "5026683d-e762-408d-a947-45d883abb95c",
       "name": "Google Gemini Chat Model",
@@ -40,8 +25,8 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
       "position": [
-        -1232,
-        -224
+        -2432,
+        -256
       ],
       "id": "fed02dba-8e6e-4ca4-8354-b2756f9fd284",
       "name": "Simple Memory"
@@ -53,8 +38,8 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.4,
       "position": [
-        -1632,
-        -240
+        -2832,
+        -272
       ],
       "id": "5e25a101-b984-493b-8682-e6f21d20f94f",
       "name": "When chat message received",
@@ -73,28 +58,11 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.3,
       "position": [
-        -1712,
-        400
+        -2160,
+        -80
       ],
       "id": "6180bb7d-40b5-477d-a2c2-a90115f869e0",
       "name": "Schedule Trigger"
-    },
-    {
-      "parameters": {
-        "promptType": "define",
-        "text": "Generate today's tech and web development newsletter for Mohammad.",
-        "options": {
-          "systemMessage": "Based on the user's profile and interests (Web Development, n8n, Epitech), generate a personalized, tech-focused newsletter layout. Keep it clean and modern."
-        }
-      },
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        -1472,
-        -16
-      ],
-      "id": "d0ec589b-c918-4dd3-968d-ce664cba2553",
-      "name": "AI Agent1"
     },
     {
       "parameters": {
@@ -104,8 +72,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        -1440,
-        416
+        -1920,
+        -288
       ],
       "id": "857fe2e2-0029-4c16-93ba-6a6301176fb9",
       "name": "Google Gemini Chat Model1",
@@ -126,12 +94,13 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        -1200,
-        400
+        -1456,
+        -288
       ],
       "id": "91836483-84af-4a9b-996e-7a3c1e53a7de",
       "name": "Send a message",
       "webhookId": "4974e13b-3803-44da-a578-1e92d219e4fe",
+      "disabled": true,
       "onError": "continueRegularOutput"
     },
     {
@@ -142,8 +111,8 @@
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.2,
       "position": [
-        -1728,
-        608
+        -1984,
+        144
       ],
       "id": "9ad44cc8-5751-4895-9fce-18068e8ab9a3",
       "name": "RSS-  TechCrunch"
@@ -156,22 +125,56 @@
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.2,
       "position": [
-        -1456,
-        608
+        -1760,
+        144
       ],
       "id": "a84dfffc-0f0a-4915-9de4-7108a208cb19",
       "name": "RSS- Wired"
     },
     {
-      "parameters": {},
+      "parameters": {
+        "numberInputs": 3
+      },
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        -1200,
-        896
+        -2144,
+        -512
       ],
       "id": "c08de07e-7f0c-4cbd-958d-79a501842586",
       "name": "Merge"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are an online virtual assistant. Your main objective is to collect or deduce three essential pieces of information from the user: their identifier (username), their email address, and their areas of interest.\n\nStrict rules:\n1. Try to intelligently deduce this information from the conversation context if possible.\n2. If they are missing or unclear, ask the user for them explicitly, but in a natural, polite, and fluid manner (one by one, not all at once).\n3. Do not move on to anything else until you have obtained or deduced these three elements."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -2688,
+        -528
+      ],
+      "id": "20cdbdf5-ce8a-4369-9e39-346445030d80",
+      "name": "User input"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=User Profile Interests: {{ $('Merge').item.json.output || \"Any tech topics, trends, or preferences requested by the user\" }}\n\nPlease analyze all incoming articles from TechCrunch and Wired, and filter them to display ONLY the ones that strictly match the user's specific interests mentioned above.",
+        "options": {
+          "systemMessage": "You are an expert AI Editor-in-Chief specialized in content curation and personalization.\n\nYour Mission:\nYou will receive a list of articles from RSS feeds and a specific User Profile containing the user's interests or preferences. Your task is to analyze all incoming articles and select ONLY the ones that strictly match and are highly relevant to that specific User Profile. Eliminate everything else.\n\nOutput Instructions:\n1. Select the 3 to 5 most relevant articles that perfectly align with the provided user's preferences.\n2. For each selected article, provide a short, impactful summary written in English.\n3. Completely ignore any out-of-scope articles that do not match the user's explicit profile interests."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1856,
+        -512
+      ],
+      "id": "d0ec589b-c918-4dd3-968d-ce664cba2553",
+      "name": "User output"
     }
   ],
   "pinData": {},
@@ -180,7 +183,7 @@
       "ai_languageModel": [
         [
           {
-            "node": "AI Agent",
+            "node": "User input",
             "type": "ai_languageModel",
             "index": 0
           }
@@ -191,7 +194,7 @@
       "ai_memory": [
         [
           {
-            "node": "AI Agent",
+            "node": "User input",
             "type": "ai_memory",
             "index": 0
           }
@@ -202,7 +205,7 @@
       "main": [
         [
           {
-            "node": "AI Agent",
+            "node": "User input",
             "type": "main",
             "index": 0
           }
@@ -213,7 +216,7 @@
       "ai_languageModel": [
         [
           {
-            "node": "AI Agent1",
+            "node": "User output",
             "type": "ai_languageModel",
             "index": 0
           }
@@ -237,22 +240,6 @@
       ]
     },
     "Send a message": {
-      "main": [
-        []
-      ]
-    },
-    "AI Agent1": {
-      "main": [
-        [
-          {
-            "node": "Send a message",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "AI Agent": {
       "main": [
         []
       ]
@@ -283,7 +270,29 @@
       "main": [
         [
           {
-            "node": "AI Agent1",
+            "node": "User output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User input": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "User output": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
             "type": "main",
             "index": 0
           }
@@ -297,7 +306,7 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "1366b21f-b112-4bcf-b8d3-ff4a10c1dee5",
+  "versionId": "ccbd98f1-5e6f-4b07-9dd2-78b63e06a763",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "4ebf06b8e9e080b5732999e9de0460b61587bccc807a4c5d5fd8a4468b117b49"
