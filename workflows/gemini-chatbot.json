@@ -14,21 +14,20 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-2.5-pro",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        -2048,
-        -496
+        -2032,
+        -432
       ],
       "id": "857fe2e2-0029-4c16-93ba-6a6301176fb9",
       "name": "Google Gemini Chat Model1",
       "credentials": {
         "googlePalmApi": {
-          "id": "r8G1Pc8tusvJPoAi",
-          "name": "Google Gemini(PaLM) Api account"
+          "id": "Ojjse7b8BfpA6uq6",
+          "name": "Google Gemini(PaLM) Api account 2"
         }
       }
     },
@@ -40,8 +39,8 @@
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.2,
       "position": [
-        -2016,
-        -80
+        -1616,
+        -192
       ],
       "id": "9ad44cc8-5751-4895-9fce-18068e8ab9a3",
       "name": "RSS-  TechCrunch"
@@ -54,38 +53,23 @@
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.2,
       "position": [
-        -2016,
-        -288
+        -1616,
+        -400
       ],
       "id": "a84dfffc-0f0a-4915-9de4-7108a208cb19",
       "name": "RSS- Wired"
     },
     {
       "parameters": {
-        "mode": "chooseBranch",
-        "numberInputs": 3,
-        "useDataOfInput": 3
-      },
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3.2,
-      "position": [
-        -2288,
-        -624
-      ],
-      "id": "c08de07e-7f0c-4cbd-958d-79a501842586",
-      "name": "Merge"
-    },
-    {
-      "parameters": {
         "options": {
-          "systemMessage": "You are an online virtual assistant. Your main objective \nis to collect or deduce three essential pieces of \ninformation from the user: their identifier (username), \ntheir email address, and their areas of interest.\nStrict rules:\n1. Try to intelligently deduce this information from \n   the conversation context if possible.\n2. If they are missing or unclear, ask the user for \n   them explicitly, but in a natural, polite, and \n   fluid manner (one by one, not all at once).\n3. Do not move on to anything else until you have \n   obtained or deduced these three elements.\n4. Under no circumstances do you have the right to delete user information and change Unsubscribe request , and any user who wants their information, including their email address, deleted must be instructed to refer to the last email they received and click on the unsubscribe link there.\n5. BEFORE saving any data, you MUST ask the user \n   explicitly for their consent with this exact message:\n   \"Before I save your information, I need your consent. \n   Do you agree that we store your email and preferences \n   to send you a personalized newsletter? You can \n   unsubscribe at any time by clicking the link in \n   any email you receive. (yes/no)\"\n6. Nothing else is displayed at the bottom of the conversation. The chat room is just a place for conversation, not for displaying user information.\n7. Once you have all three pieces of information, \n   ALWAYS end your response with this exact block:\n\nSAVE_DATA:\n{\n  \"email\": \"user@example.com\",\n  \"preferences\": \"topic1, topic2\",\n  \"username\": \"username\"\n}"
+          "systemMessage": "You are an online virtual assistant. Your main objective \nis to collect or deduce three essential pieces of \ninformation from the user: their identifier (username), \ntheir email address, and their areas of interest.\nStrict rules:\n1. Try to intelligently deduce this information from \n   the conversation context if possible.\n2. If they are missing or unclear, ask the user for \n   them explicitly, but in a natural, polite, and \n   fluid manner (one by one, not all at once).\n3. Do not move on to anything else until you have \n   obtained or deduced these three elements.\n4. Under no circumstances do you have the right to delete user information and change Unsubscribe request , and any user who wants their information, including their email address, deleted must be instructed to refer to the last email they received and click on the unsubscribe link there.\n5. BEFORE saving any data, you MUST ask the user \n   explicitly for their consent with this exact message:\n   \"Before I save your information, I need your consent. \n   Do you agree that we store your email and preferences \n   to send you a personalized newsletter? You can \n   unsubscribe at any time by clicking the link in \n   any email you receive. (yes/no)\"\n6. Nothing else is displayed at the bottom of the conversation. The chat room is just a place for conversation, not for displaying user information.\n7. Once you have all three pieces of information, \n   ALWAYS end your response with this exact block:\n\nSAVE_DATA:\n{\n  \"email\": \"user@example.com\",\n  \"preferences\": \"topic1, topic2\",\n  \"username\": \"username\"\n}\n8. Speak to the user in whatever language they speak to you.\n"
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -3104,
-        -576
+        -3120,
+        -608
       ],
       "id": "20cdbdf5-ce8a-4369-9e39-346445030d80",
       "name": "User input"
@@ -93,7 +77,7 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=User Profile Interests: {{ $('Merge').item.json.output || \"Any tech topics, trends, or preferences requested by the user\" }}\n\nPlease analyze all incoming articles from TechCrunch and Wired, and filter them to display ONLY the ones that strictly match the user's specific interests mentioned above.",
+        "text": "Tell the user exactly this message:\nYour information has been saved! You will \nstart receiving your personalized newsletter soon.",
         "options": {
           "systemMessage": "You are an expert AI Editor-in-Chief specialized in content curation and personalization.\n\nYour Mission:\nYou will receive a list of articles from RSS feeds and a specific User Profile containing the user's interests or preferences. Your task is to analyze all incoming articles and select ONLY the ones that strictly match and are highly relevant to that specific User Profile. Eliminate everything else.\n\nOutput Instructions:\n1. Select the 3 to 5 most relevant articles that perfectly align with the provided user's preferences.\n2. For each selected article, provide a short, impactful summary written in English.\n3. Completely ignore any out-of-scope articles that do not match the user's explicit profile interests."
         }
@@ -101,11 +85,12 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -1920,
-        -608
+        -2032,
+        -624
       ],
       "id": "d0ec589b-c918-4dd3-968d-ce664cba2553",
-      "name": "User output"
+      "name": "User output",
+      "alwaysOutputData": false
     },
     {
       "parameters": {
@@ -124,8 +109,8 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        -992,
-        -256
+        -592,
+        -368
       ],
       "id": "446321d8-0183-44f7-ab02-8d6d58175e0c",
       "name": "Basic LLM Chain"
@@ -151,8 +136,8 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        -1296,
-        -272
+        -896,
+        -384
       ],
       "id": "d6d5087e-ecfb-4942-9c18-81603a67237e",
       "name": "Loop Over Items"
@@ -176,15 +161,15 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -96,
-        -288
+        240,
+        -432
       ],
       "id": "aa2f1809-f2b4-41e2-b0dd-e719974c374f",
       "name": "Delete users",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "bkhgEofOOuaFrHwT",
-          "name": "Google Sheets account"
+          "id": "XIOmijLbfCIhiuhG",
+          "name": "Google Sheets account 3"
         }
       }
     },
@@ -202,28 +187,20 @@
           "cachedResultName": "Sheet1",
           "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ/edit#gid=0"
         },
-        "filtersUI": {
-          "values": [
-            {
-              "lookupColumn": "Email",
-              "lookupValue": "={{ $json.query.email }}"
-            }
-          ]
-        },
         "options": {}
       },
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -336,
-        -288
+        0,
+        -432
       ],
       "id": "2862dba7-9c62-4659-a498-17e5b9aba735",
       "name": "Read the user",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "bkhgEofOOuaFrHwT",
-          "name": "Google Sheets account"
+          "id": "XIOmijLbfCIhiuhG",
+          "name": "Google Sheets account 3"
         }
       }
     },
@@ -235,8 +212,8 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
       "position": [
-        -592,
-        -288
+        -256,
+        -432
       ],
       "id": "a404b6ba-3ef8-4449-8347-3b5ab697aa17",
       "name": "Webhook (Unsubscribe)",
@@ -244,21 +221,20 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-2.5-pro",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        -992,
-        -80
+        -592,
+        -192
       ],
       "id": "111ecaa8-bb91-4e57-8b26-9d103a37210b",
       "name": "Analyse the preferences",
       "credentials": {
         "googlePalmApi": {
-          "id": "r8G1Pc8tusvJPoAi",
-          "name": "Google Gemini(PaLM) Api account"
+          "id": "Ojjse7b8BfpA6uq6",
+          "name": "Google Gemini(PaLM) Api account 2"
         }
       }
     },
@@ -272,8 +248,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        -688,
-        -608
+        -352,
+        -624
       ],
       "id": "91836483-84af-4a9b-996e-7a3c1e53a7de",
       "name": "Send the NewsLetter",
@@ -281,8 +257,8 @@
       "notesInFlow": false,
       "credentials": {
         "gmailOAuth2": {
-          "id": "eG3DAdtcTqsv1C5o",
-          "name": "Gmail account"
+          "id": "pXAwUm8MhsT3Wh2L",
+          "name": "Gmail account 2"
         }
       },
       "onError": "continueRegularOutput"
@@ -292,8 +268,8 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        -1712,
-        -272
+        -1312,
+        -384
       ],
       "id": "7d238e31-2152-4bc3-b03e-068d8825ae67",
       "name": "Merge the news"
@@ -312,8 +288,8 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.3,
       "position": [
-        -2304,
-        -288
+        -1840,
+        -304
       ],
       "id": "6180bb7d-40b5-477d-a2c2-a90115f869e0",
       "name": "Schedule Shere"
@@ -337,8 +313,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -1504,
-        -272
+        -1104,
+        -384
       ],
       "id": "00c7db8a-9c68-47be-970b-8d5a8de7da3b",
       "name": "List of Users",
@@ -347,8 +323,8 @@
       "alwaysOutputData": false,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "bkhgEofOOuaFrHwT",
-          "name": "Google Sheets account"
+          "id": "XIOmijLbfCIhiuhG",
+          "name": "Google Sheets account 3"
         }
       }
     },
@@ -357,8 +333,8 @@
         "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
-          "mode": "id",
-          "value": "1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ"
+          "value": "1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ",
+          "mode": "id"
         },
         "sheetName": {
           "__rl": true,
@@ -370,9 +346,9 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Email": "={{ $json.Email }}",
-            "preferences": "={{ $json.preferences }}",
-            "updated_at": "={{ $json.updated_at }}"
+            "Email": "={{ $('Code in JavaScript').item.json.Email }}",
+            "preferences": "={{ $('Code in JavaScript').item.json.preferences }}",
+            "updated_at": "={{ $('Code in JavaScript').item.json.updated_at }}"
           },
           "matchingColumns": [
             "Email"
@@ -415,15 +391,17 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -2608,
-        -288
+        -2144,
+        -304
       ],
       "id": "0e7d5aa5-0439-4bda-bc5b-4dcba9601e55",
       "name": "Save the new Users",
+      "alwaysOutputData": false,
+      "executeOnce": false,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "bkhgEofOOuaFrHwT",
-          "name": "Google Sheets account"
+          "id": "XIOmijLbfCIhiuhG",
+          "name": "Google Sheets account 3"
         }
       }
     },
@@ -434,7 +412,7 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.4,
       "position": [
-        -3424,
+        -3392,
         -288
       ],
       "id": "5e25a101-b984-493b-8682-e6f21d20f94f",
@@ -443,7 +421,6 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-2.5-pro",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
@@ -456,10 +433,120 @@
       "name": "Output Chatbot message",
       "credentials": {
         "googlePalmApi": {
-          "id": "r8G1Pc8tusvJPoAi",
-          "name": "Google Gemini(PaLM) Api account"
+          "id": "Ojjse7b8BfpA6uq6",
+          "name": "Google Gemini(PaLM) Api account 2"
         }
       }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fc201d99-bc66-4056-a233-5fc3ab9de493",
+              "leftValue": "={{ $('verify read users').item.json.Email }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2416,
+        -288
+      ],
+      "id": "960cb08b-c6f7-40e8-9d73-8d4fa991308f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $('Code in JavaScript').item.json.Email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2640,
+        -288
+      ],
+      "id": "0db6e305-eb1d-4ff6-8b3f-f0ba4106ffa0",
+      "name": "verify read users",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XIOmijLbfCIhiuhG",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -2416,
+        -432
+      ],
+      "id": "c6b21e32-5a29-4526-b717-5e1c909e2f96",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ojjse7b8BfpA6uq6",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Tell the user exactly this message:\nThis email address is already registered in \nour newsletter. Your information was NOT saved. \nTo update your preferences, please unsubscribe \nfirst using the link in your last email, then \nregister again.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -2416,
+        -624
+      ],
+      "id": "8ec7a79b-d875-4625-bc79-8550996101eb",
+      "name": "User input false"
     }
   ],
   "pinData": {},
@@ -508,34 +595,13 @@
         ]
       ]
     },
-    "Merge": {
-      "main": [
-        [
-          {
-            "node": "User output",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "User input": {
       "main": [
         [
           {
-            "node": "Save the new Users",
-            "type": "main",
-            "index": 0
-          },
-          {
             "node": "Code in JavaScript",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Merge",
-            "type": "main",
-            "index": 2
           }
         ]
       ]
@@ -560,7 +626,7 @@
       "main": [
         [
           {
-            "node": "Save the new Users",
+            "node": "verify read users",
             "type": "main",
             "index": 0
           }
@@ -663,7 +729,13 @@
     },
     "Save the new Users": {
       "main": [
-        []
+        [
+          {
+            "node": "User output",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "Input user message": {
@@ -687,15 +759,55 @@
           }
         ]
       ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Save the new Users",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "User input false",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "verify read users": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "User input false",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "f1a9f9f5-3d35-4f76-bc42-77010c275e1b",
+  "versionId": "cd3afef9-9541-44ce-8860-79dcb9a8d1b3",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "4ebf06b8e9e080b5732999e9de0460b61587bccc807a4c5d5fd8a4468b117b49"
