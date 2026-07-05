@@ -40,7 +40,7 @@
       "typeVersion": 1.2,
       "position": [
         -1616,
-        -192
+        -208
       ],
       "id": "9ad44cc8-5751-4895-9fce-18068e8ab9a3",
       "name": "RSS-  TechCrunch"
@@ -54,7 +54,7 @@
       "typeVersion": 1.2,
       "position": [
         -1616,
-        -400
+        -416
       ],
       "id": "a84dfffc-0f0a-4915-9de4-7108a208cb19",
       "name": "RSS- Wired"
@@ -69,7 +69,7 @@
       "typeVersion": 3.1,
       "position": [
         -3120,
-        -608
+        -624
       ],
       "id": "20cdbdf5-ce8a-4369-9e39-346445030d80",
       "name": "User input"
@@ -109,7 +109,7 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        -592,
+        -384,
         -368
       ],
       "id": "446321d8-0183-44f7-ab02-8d6d58175e0c",
@@ -136,7 +136,7 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        -896,
+        -688,
         -384
       ],
       "id": "d6d5087e-ecfb-4942-9c18-81603a67237e",
@@ -161,7 +161,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        240,
+        448,
         -432
       ],
       "id": "aa2f1809-f2b4-41e2-b0dd-e719974c374f",
@@ -192,7 +192,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        0,
+        208,
         -432
       ],
       "id": "2862dba7-9c62-4659-a498-17e5b9aba735",
@@ -212,7 +212,7 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
       "position": [
-        -256,
+        -48,
         -432
       ],
       "id": "a404b6ba-3ef8-4449-8347-3b5ab697aa17",
@@ -226,7 +226,7 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        -592,
+        -384,
         -192
       ],
       "id": "111ecaa8-bb91-4e57-8b26-9d103a37210b",
@@ -248,7 +248,7 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        -352,
+        -144,
         -624
       ],
       "id": "91836483-84af-4a9b-996e-7a3c1e53a7de",
@@ -269,7 +269,7 @@
       "typeVersion": 3.2,
       "position": [
         -1312,
-        -384
+        -400
       ],
       "id": "7d238e31-2152-4bc3-b03e-068d8825ae67",
       "name": "Merge the news"
@@ -314,7 +314,7 @@
       "typeVersion": 4.7,
       "position": [
         -1104,
-        -384
+        -400
       ],
       "id": "00c7db8a-9c68-47be-970b-8d5a8de7da3b",
       "name": "List of Users",
@@ -421,6 +421,7 @@
     },
     {
       "parameters": {
+        "modelName": "models/gemini-3.5-flash",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
@@ -437,41 +438,6 @@
           "name": "Google Gemini(PaLM) Api account 2"
         }
       }
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 3
-          },
-          "conditions": [
-            {
-              "id": "fc201d99-bc66-4056-a233-5fc3ab9de493",
-              "leftValue": "={{ $('verify read users').item.json.Email }}",
-              "rightValue": 0,
-              "operator": {
-                "type": "string",
-                "operation": "empty",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "looseTypeValidation": "=",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.3,
-      "position": [
-        -2416,
-        -288
-      ],
-      "id": "960cb08b-c6f7-40e8-9d73-8d4fa991308f",
-      "name": "If"
     },
     {
       "parameters": {
@@ -547,6 +513,158 @@
       ],
       "id": "8ec7a79b-d875-4625-bc79-8550996101eb",
       "name": "User input false"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fc201d99-bc66-4056-a233-5fc3ab9de493",
+              "leftValue": "={{ $('verify read users').item.json.Email }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2416,
+        -288
+      ],
+      "id": "960cb08b-c6f7-40e8-9d73-8d4fa991308f",
+      "name": "Email validation"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "59b7e3ba-4305-448f-824e-ae953ab0f484",
+              "leftValue": "={{ $json.Account_Type }}",
+              "rightValue": "Premium",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "3fac088b-f15c-49a2-9ed8-59da6060948a",
+              "leftValue": "={{ Math.floor((new Date() - new Date($json.updated_at)) / (1000 * 60 * 60 * 24)) }}",
+              "rightValue": 7,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "4f87c552-d144-4c37-bb9d-0fc52195ff3e",
+              "leftValue": "={{ $json.Expiration_Email_Sent }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -896,
+        -400
+      ],
+      "id": "3d212de6-c859-48ab-a049-7e5182ea216a",
+      "name": "Check Account Validity"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -928,
+        -608
+      ],
+      "id": "85bc9d1b-8b41-440e-8766-d22675cb0e24",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ojjse7b8BfpA6uq6",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('List of Users').item.json.Email }}",
+        "subject": "Upgrade to the premium version and continue receiving newsletters.",
+        "message": "={{ $('Basic LLM Chain1').item.json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -496,
+        -624
+      ],
+      "id": "8a930712-bcc5-42e0-a1fe-21f70ac25b95",
+      "name": "Send a message",
+      "webhookId": "dd5317c2-f8d2-4bb8-9606-5fa06d178477",
+      "executeOnce": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "pXAwUm8MhsT3Wh2L",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=The user's account has expired because their 7-day \nfree trial is over.\nThe user wants news about: {{ $json.preferences }}\nTheir email is: {{ $json.Email }}\n\nWrite a professional and clean HTML email in English \nto inform them that their package has expired and they \nneed to upgrade to Premium to continue receiving their \npersonalized newsletter about {{ $json.preferences }}.\n\nInclude a clear call-to-action button pointing to: \nhttps://stripe.com/docs/testing\n\nAt the bottom add this unsubscribe line:\n<p style=\"text-align:center; font-size:12px; color:#999;\">\nTo unsubscribe, <a href=\"http://localhost:5678/webhook/unsubscribe?email={{ $json.Email }}\">click here</a>\n</p>",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Text"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -784,
+        -624
+      ],
+      "id": "0e0c34af-89bf-4454-b178-69b5897dc0cd",
+      "name": "Basic LLM Chain1",
+      "executeOnce": true
     }
   ],
   "pinData": {},
@@ -720,7 +838,7 @@
       "main": [
         [
           {
-            "node": "Loop Over Items",
+            "node": "Check Account Validity",
             "type": "main",
             "index": 0
           }
@@ -760,7 +878,29 @@
         ]
       ]
     },
-    "If": {
+    "verify read users": {
+      "main": [
+        [
+          {
+            "node": "Email validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "User input false",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email validation": {
       "main": [
         [
           {
@@ -778,36 +918,54 @@
         ]
       ]
     },
-    "verify read users": {
+    "Check Account Validity": {
       "main": [
         [
           {
-            "node": "If",
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Google Gemini Chat Model": {
+    "Google Gemini Chat Model2": {
       "ai_languageModel": [
         [
           {
-            "node": "User input false",
+            "node": "Basic LLM Chain1",
             "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
             "index": 0
           }
         ]
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "cd3afef9-9541-44ce-8860-79dcb9a8d1b3",
+  "versionId": "d1af0bdd-2485-4e1b-bb5e-21348b4a618e",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "4ebf06b8e9e080b5732999e9de0460b61587bccc807a4c5d5fd8a4468b117b49"
