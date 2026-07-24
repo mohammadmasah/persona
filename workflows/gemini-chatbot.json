@@ -147,7 +147,7 @@
         "operation": "delete",
         "documentId": {
           "__rl": true,
-          "value": "1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "id"
         },
         "sheetName": {
@@ -155,7 +155,7 @@
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
         }
       },
       "type": "n8n-nodes-base.googleSheets",
@@ -168,8 +168,8 @@
       "name": "Delete users",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "XIOmijLbfCIhiuhG",
-          "name": "Google Sheets account 3"
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
         }
       }
     },
@@ -177,7 +177,7 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "id"
         },
         "sheetName": {
@@ -185,7 +185,7 @@
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
         },
         "options": {}
       },
@@ -199,8 +199,8 @@
       "name": "Read the user",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "XIOmijLbfCIhiuhG",
-          "name": "Google Sheets account 3"
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
         }
       }
     },
@@ -217,7 +217,7 @@
       ],
       "id": "a404b6ba-3ef8-4449-8347-3b5ab697aa17",
       "name": "Webhook (Unsubscribe)",
-      "webhookId": "01924a30-2ed3-4ee0-aef2-30e006a3006d"
+      "webhookId": "YOUR_WEBHOOK_ID"
     },
     {
       "parameters": {
@@ -233,8 +233,8 @@
       "name": "Analyse the preferences",
       "credentials": {
         "googlePalmApi": {
-          "id": "Ojjse7b8BfpA6uq6",
-          "name": "Google Gemini(PaLM) Api account 2"
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account"
         }
       }
     },
@@ -253,12 +253,12 @@
       ],
       "id": "91836483-84af-4a9b-996e-7a3c1e53a7de",
       "name": "Send the NewsLetter",
-      "webhookId": "4974e13b-3803-44da-a578-1e92d219e4fe",
+      "webhookId": "YOUR_WEBHOOK_ID",
       "notesInFlow": false,
       "credentials": {
         "gmailOAuth2": {
-          "id": "pXAwUm8MhsT3Wh2L",
-          "name": "Gmail account 2"
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Gmail account"
         }
       },
       "onError": "continueRegularOutput"
@@ -298,7 +298,7 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "id"
         },
         "sheetName": {
@@ -306,7 +306,7 @@
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
         },
         "options": {}
       },
@@ -323,8 +323,8 @@
       "alwaysOutputData": false,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "XIOmijLbfCIhiuhG",
-          "name": "Google Sheets account 3"
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
         }
       }
     },
@@ -333,7 +333,7 @@
         "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
-          "value": "1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "id"
         },
         "sheetName": {
@@ -341,7 +341,7 @@
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -400,8 +400,8 @@
       "executeOnce": false,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "XIOmijLbfCIhiuhG",
-          "name": "Google Sheets account 3"
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
         }
       }
     },
@@ -417,7 +417,7 @@
       ],
       "id": "5e25a101-b984-493b-8682-e6f21d20f94f",
       "name": "Input user message",
-      "webhookId": "e35a3bf4-00ae-4935-aaf1-6b7446c03603"
+      "webhookId": "YOUR_WEBHOOK_ID"
     },
     {
       "parameters": {
@@ -434,8 +434,8 @@
       "name": "Output Chatbot message",
       "credentials": {
         "googlePalmApi": {
-          "id": "Ojjse7b8BfpA6uq6",
-          "name": "Google Gemini(PaLM) Api account 2"
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account"
         }
       }
     },
@@ -443,7 +443,7 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "id"
         },
         "sheetName": {
@@ -451,7 +451,7 @@
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q5exqcYh6yW0YfGqhCdc6yX4VDwWat_7XHWdbYUEzdQ/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
         },
         "filtersUI": {
           "values": [
@@ -475,8 +475,8 @@
       "executeOnce": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "XIOmijLbfCIhiuhG",
-          "name": "Google Sheets account 3"
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
         }
       }
     },
@@ -494,8 +494,8 @@
       "name": "Google Gemini Chat Model",
       "credentials": {
         "googlePalmApi": {
-          "id": "Ojjse7b8BfpA6uq6",
-          "name": "Google Gemini(PaLM) Api account 2"
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account"
         }
       }
     },
@@ -614,8 +614,8 @@
       "name": "Google Gemini Chat Model2",
       "credentials": {
         "googlePalmApi": {
-          "id": "Ojjse7b8BfpA6uq6",
-          "name": "Google Gemini(PaLM) Api account 2"
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account"
         }
       }
     },
@@ -634,12 +634,12 @@
       ],
       "id": "8a930712-bcc5-42e0-a1fe-21f70ac25b95",
       "name": "Send a message",
-      "webhookId": "dd5317c2-f8d2-4bb8-9606-5fa06d178477",
+      "webhookId": "YOUR_WEBHOOK_ID",
       "executeOnce": true,
       "credentials": {
         "gmailOAuth2": {
-          "id": "pXAwUm8MhsT3Wh2L",
-          "name": "Gmail account 2"
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Gmail account"
         }
       }
     },
@@ -959,18 +959,18 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "d1af0bdd-2485-4e1b-bb5e-21348b4a618e",
+  "versionId": "00000000-0000-0000-0000-000000000000",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "4ebf06b8e9e080b5732999e9de0460b61587bccc807a4c5d5fd8a4468b117b49"
+    "templateCredsSetupCompleted": false,
+    "instanceId": "YOUR_INSTANCE_ID"
   },
   "nodeGroups": [],
-  "id": "ZQ6KH80pj3MW2JqH",
+  "id": "YOUR_WORKFLOW_ID",
   "tags": []
 }
